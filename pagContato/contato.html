@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | Dream Jóias</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contato.css">
+  <link rel="stylesheet" href="../styleUniversal/header.css">
+</head>
+
+<body>
+ <div class="cabecalho-fixo" id="cabecalhoUniversal">
+  <div class="barra-aviso-topo">Pequenos detalhes. Grandes significados.</div>
+  <header class="cabecalho-principal">
+    <div class="cabecalho-conteudo">
+      <a href="../pagItem/pagItem.html" class="marca-logo">
+        <span class="marca-titulo">Dream</span>
+        <span class="marca-subtitulo">J Ó I A S</span>
+      </a>
+
+      <form class="barra-busca">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b626c" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" placeholder="Encontre sua joia: nome, material ou tamanho">
+      </form>
+
+      <div class="acoes-cabecalho">
+        <a href="#" class="item-acao">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Minha conta</span>
+        </a>
+        <a href="#" class="item-acao" aria-label="Favoritos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </a>
+        <a href="../pagCarrinho/carrinho.html" class="item-acao" aria-label="Sacola de compras">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="contador-carrinho cart-count">3</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="menu-navegacao">
+      <ul>
+        <li><a href="../pagItem/pagItem.html">Todas as joias</a></li>
+        <li><a href="../pagItem/pagItem.html">Anéis</a></li>
+        <li><a href="../pagItem/pagItem.html">Brincos</a></li>
+        <li><a href="../pagItem/pagItem.html">Colares</a></li>
+        <li><a href="../pagItem/pagItem.html">Braceletes</a></li>
+        <li><a href="../pagItem/pagItem.html">Alianças</a></li>
+        <li><a href="../pagSobreNos/sobre.html">Sobre nós</a></li>
+        <li><a href="../pagContato/contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+</div>
+
+  <main>
+    <div class="container breadcrumb">
+      <a href="#">Início</a> <span>/</span> <span class="current">Contato</span>
+    </div>
+
+    <section class="contact-hero">
+      <div class="container">
+        <span class="hero-tag">Contato</span>
+        <h1>Fale com a Dream.</h1>
+        <p>Sua experiência importa em cada detalhe. Vamos conversar?</p>
+      </div>
+    </section>
+
+    <section class="container contact-main">
+      <div class="contact-info-col">
+        <h2>Estamos aqui para ouvir você.</h2>
+        <p class="info-intro">Seja para encontrar uma peça que combine com você, esclarecer uma dúvida ou compartilhar sua experiência, este espaço é seu.</p>
+
+        <div class="info-topics">
+          <div class="topic-item">
+            <h3>Sua próxima escolha</h3>
+            <p>Dúvidas sobre peças, materiais e tamanhos.</p>
+          </div>
+
+          <div class="topic-item">
+            <h3>Seu pedido</h3>
+            <p>Informações sobre compra, pagamento ou entrega.</p>
+          </div>
+
+          <div class="topic-item">
+            <h3>Sua experiência</h3>
+            <p>Sugestões e mensagens para a Dream Joias.</p>
+          </div>
+        </div>
+
+        <div class="security-note">
+          <strong>Um cuidado importante</strong>
+          <p>Para sua segurança, não envie senhas ou dados de cartão na mensagem.</p>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <h2>Envie sua mensagem</h2>
+        <p class="form-subtitle">Preencha os campos abaixo. Os campos com * são obrigatórios.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Nome *</label>
+              <input type="text" id="nome" name="nome" placeholder="Como podemos chamar você?" required>
+              <span class="error-msg" id="erro-nome"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" name="email" placeholder="voce@exemplo.com" required>
+              <span class="error-msg" id="erro-email"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="assunto">Assunto *</label>
+            <div class="select-wrapper">
+              <select id="assunto" name="assunto" required>
+                <option value="" disabled selected>Selecione o assunto</option>
+                <option value="escolha">Dúvidas sobre peças, materiais e tamanhos</option>
+                <option value="pedido">Informações sobre meu pedido ou entrega</option>
+                <option value="troca">Trocas, devoluções ou garantia</option>
+                <option value="experiencia">Sugestões ou elogios</option>
+                <option value="outro">Outro assunto</option>
+              </select>
+            </div>
+            <span class="error-msg" id="erro-assunto"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="pedido">Número do pedido (opcional)</label>
+            <input type="text" id="pedido" name="pedido" placeholder="Informe se a mensagem for sobre uma compra">
+          </div>
+
+          <div class="form-group">
+            <label for="mensagem">Mensagem *</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Conte como podemos ajudar você." required></textarea>
+            <span class="error-msg" id="erro-mensagem"></span>
+          </div>
+
+          <p class="privacy-note">Seus dados serão utilizados para responder à sua mensagem. Saiba mais em nossa <a href="#">Política de privacidade</a>.</p>
+
+          <button type="submit" class="btn-submit" id="btnSubmit">Enviar mensagem →</button>
+
+          <div class="form-feedback" id="formFeedback" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="closing-banner">
+      <div class="container">
+        <h2>Cada detalhe importa. Sua experiência também.</h2>
+        <p>Uma experiência simples, intuitiva e transparente: esse é o cuidado que queremos levar a cada conversa.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-title">Dream</span>
+          <span class="logo-sub">J Ó I A S</span>
+        </div>
+        <p>Joias para celebrar quem você é, em todos os seus momentos.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Nossos valores</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Joias personalizadas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categorias</h4>
+        <ul>
+          <li><a href="#">Top 20</a></li>
+          <li><a href="#">Casamento</a></li>
+          <li><a href="#">Presentes</a></li>
+          <li><a href="#">Brincos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">Pagamento e envio</a></li>
+          <li><a href="#">Trocas e devoluções</a></li>
+          <li><a href="#">Garantia</a></li>
+          <li><a href="#">Meus pedidos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Atendimento</h4>
+        <ul>
+          <li><a href="#">Fale com a Dream</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">(99) 99999-9999</a></li>
+          <li><a href="#">Formulário de contato</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container bottom-flex">
+        <span>© Dream Jóias · Todos os direitos reservados.</span>
+        <span class="payment-badges">PIX &nbsp;·&nbsp; CARTÃO DE CRÉDITO &nbsp;·&nbsp; COMPRA SEGURA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="contato.js"></script>
+  <script src="../scripts/navegacao.js"></script>
+  <script src="../scripts/menu-scroll.js"></script>
+</body>
+</html>
