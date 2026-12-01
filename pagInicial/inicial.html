@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dream Joias</title>
+  <link rel="icon" type="image/png" href="img/logo-favicon-fundo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="inicial.css">
+  <link rel="stylesheet" href="../styleUniversal/header.css">
+</head>
+<body>
+
+  <div class="cabecalho-fixo" id="cabecalhoUniversal">
+    <div class="barra-aviso-topo">Pequenos detalhes. Grandes significados.</div>
+    <header class="cabecalho-principal">
+      <div class="cabecalho-conteudo">
+        <a href="inicial.html" class="marca-logo">
+          <span class="marca-titulo">Dream</span>
+          <span class="marca-subtitulo">J Ó I A S</span>
+        </a>
+
+        <form class="barra-busca">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b626c" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" placeholder="Encontre sua joia: nome, material ou tamanho">
+        </form>
+
+        <div class="acoes-cabecalho">
+          <a href="#" class="item-acao">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Minha conta</span>
+          </a>
+          <a href="#" class="item-acao" aria-label="Favoritos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </a>
+          <a href="../pagCarrinho/carrinho.html" class="item-acao" aria-label="Sacola de compras">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="contador-carrinho cart-count">3</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="menu-navegacao">
+        <ul>
+          <li><a href="../pagItem/pagItem.html">Todas as joias</a></li>
+          <li><a href="../pagItem/pagItem.html">Anéis</a></li>
+          <li><a href="../pagItem/pagItem.html">Brincos</a></li>
+          <li><a href="../pagItem/pagItem.html">Colares</a></li>
+          <li><a href="../pagItem/pagItem.html">Braceletes</a></li>
+          <li><a href="../pagItem/pagItem.html">Alianças</a></li>
+          <li><a href="../pagSobreNos/sobre.html">Sobre nós</a></li>
+          <li><a href="../pagContato/contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-texto">
+        <span class="etiqueta">Dream Joias / Essências</span>
+        <h1>O seu brilho,<br>em cada detalhe.</h1>
+        <p class="hero-descricao">Peças delicadas para o dia a dia.<br>Significados que ficam para sempre.</p>
+        <a href="#produtos" class="btn-primario">Encontre sua joia →</a>
+        <p class="hero-categorias">Anéis · Colares · Brincos · Braceletes</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-circulo">
+          <img src="https://www.camafeo.com.br/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/3/5/3550009-2.jpg" alt="Anel de ouro">
+        </div>
+        <p class="hero-frase">O essencial nunca deixa de encantar.</p>
+      </div>
+    </section>
+
+    <section class="beneficios">
+      <div>
+        <h3>Escolha com confiança</h3>
+        <p>Material e disponibilidade sempre visíveis</p>
+      </div>
+      <div>
+        <h3>Um presente especial</h3>
+        <p>Embalagem de cuidado em cada pedido</p>
+      </div>
+      <div>
+        <h3>Do seu jeito</h3>
+        <p>Pagamento via Pix ou cartão</p>
+      </div>
+    </section>
+
+    <section class="secao-produtos" id="produtos">
+      <div class="secao-topo">
+        <h2>Encontre o seu próximo encanto</h2>
+        <a href="../pagItem/pagItem.html" class="link-secao">Explorar todas as joias →</a>
+      </div>
+
+      <div class="filtros">
+        <div class="filtros-categorias">
+          <button type="button" class="filtro ativo" data-categoria="todos">Todos</button>
+          <button type="button" class="filtro" data-categoria="aneis">Anéis</button>
+          <button type="button" class="filtro" data-categoria="brincos">Brincos</button>
+          <button type="button" class="filtro" data-categoria="colares">Colares</button>
+          <button type="button" class="filtro" data-categoria="braceletes">Braceletes</button>
+          <button type="button" class="filtro" data-categoria="aliancas">Alianças</button>
+          <button type="button" class="filtro" data-categoria="presentes">Presentes</button>
+        </div>
+
+        <div class="filtros-ordem">
+          <select aria-label="Material">
+            <option>Material</option>
+            <option>Ouro 18k</option>
+            <option>Prata</option>
+          </select>
+          <select aria-label="Preço">
+            <option>Preço</option>
+            <option>Menor preço</option>
+            <option>Maior preço</option>
+          </select>
+          <select aria-label="Tamanho">
+            <option>Tamanho</option>
+            <option>Pequeno</option>
+            <option>Médio</option>
+            <option>Grande</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="produtos-grid">
+
+        <article class="produto-card" data-categoria="aneis">
+          <div class="produto-img">
+            <span class="selo">Essencial</span>
+            <button type="button" class="favorito" aria-label="Favoritar">♡</button>
+            <img src="https://www.camafeo.com.br/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/3/5/3550009-2.jpg" alt="Anel de Ouro">
+          </div>
+          <h3>Anel de Ouro</h3>
+          <p class="descricao">Ouro 18k · Produzido sob medida</p>
+          <p class="preco">R$ 299,90</p>
+          <a href="../pagItem/pagItem.html" class="btn-produto">Ver produto →</a>
+        </article>
+
+        <article class="produto-card" data-categoria="aneis">
+          <div class="produto-img">
+            <span class="selo">Destaque</span>
+            <button type="button" class="favorito" aria-label="Favoritar">♡</button>
+            <img src="https://d2d7stu5fcdz3l.cloudfront.net/Custom/Content/Products/11/77/1177961_anel-estrela-de-ouro-branco-121757-joias-vip_l3_639209224953105197.webp" alt="Anel Entrelaço">
+          </div>
+          <h3>Anel Entrelaço</h3>
+          <p class="descricao">Delicadeza para todos os momentos</p>
+          <p class="preco">R$ 249,90</p>
+          <a href="../pagItem/pagItem.html" class="btn-produto">Ver produto →</a>
+        </article>
+
+        <article class="produto-card" data-categoria="aneis">
+          <div class="produto-img">
+            <span class="selo">Delicado</span>
+            <button type="button" class="favorito" aria-label="Favoritar">♡</button>
+            <img src="https://d1pd9dvp9bv06.cloudfront.net/Custom/Content/Products/27/46/27460_anel-flor-zirconia-branca-crav-acab-rodio-rbl0053w-pr-9727-10650222_z3_639162779418835278.webp" alt="Anel Flor">
+          </div>
+          <h3>Anel Flor</h3>
+          <p class="descricao">Delicadeza para todos os momentos</p>
+          <p class="preco">R$ 189,90</p>
+          <a href="../pagItem/pagItem.html" class="btn-produto">Ver produto →</a>
+        </article>
+
+        <article class="produto-card" data-categoria="aneis">
+          <div class="produto-img">
+            <span class="selo">Clássico</span>
+            <button type="button" class="favorito" aria-label="Favoritar">♡</button>
+            <img src="https://ellosjoalheria.com.br/wp-content/uploads/2020/09/anel-solitario-11.png" alt="Anel Solitário">
+          </div>
+          <h3>Anel Solitário</h3>
+          <p class="descricao">Delicadeza para todos os momentos</p>
+          <p class="preco">R$ 329,90</p>
+          <a href="../pagItem/pagItem.html" class="btn-produto">Ver produto →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="banner-presente">
+      <div class="banner-texto">
+        <span class="etiqueta">Para dar e guardar</span>
+        <h2>Um gesto pequeno.<br>Um significado imenso.</h2>
+        <p>Encontre uma joia para contar a sua história.</p>
+        <a href="../pagItem/pagItem.html" class="btn-claro">Explorar presentes →</a>
+      </div>
+      <div class="banner-circulo">
+        <img src="https://d1pd9dvp9bv06.cloudfront.net/Custom/Content/Products/27/46/27460_anel-flor-zirconia-branca-crav-acab-rodio-rbl0053w-pr-9727-10650222_z3_639162779418835278.webp" alt="Anel Flor">
+      </div>
+    </section>
+
+    <section class="secao-produtos">
+      <div class="secao-topo">
+        <h2>Detalhes que fazem a diferença</h2>
+        <a href="../pagItem/pagItem.html" class="link-secao">Ver coleção →</a>
+      </div>
+
+      <div class="produtos-grid">
+
+        <article class="produto-card">
+          <div class="produto-img">
+            <span class="selo">Novo olhar</span>
+            <button type="button" class="favorito" aria-label="Favoritar">♡</button>
+            <img src="https://images.tcdn.com.br/img/img_prod/581580/anel_de_noivado_aurora_ouro_branco_18k_567_2_62c68a17dafe06eb2e6f616fba089514.jpg" alt="Anel Aurora">
+          </div>
+          <h3>Anel Aurora</h3>
+          <p class="descricao">Delicadeza para todos os momentos</p>
+          <p class="preco">R$ 279,90</p>
+          <a href="../pagItem/pagItem.html" class="btn-produto">Ver produto →</a>
+        </article>
+
+        <article class="produto-card">
+          <div class="produto-img">
+            <span class="selo">Para presentear</span>
+            <button type="button" class="favorito" aria-label="Favoritar">♡</button>
+            <img src="https://ellosjoalheria.com.br/wp-content/uploads/2020/09/anel-solitario-11.png" alt="Anel Solitário">
+          </div>
+          <h3>Anel Solitário</h3>
+          <p class="descricao">Delicadeza para todos os momentos</p>
+          <p class="preco">R$ 329,90</p>
+          <a href="../pagItem/pagItem.html" class="btn-produto">Ver produto →</a>
+        </article>
+
+        <article class="produto-card">
+          <div class="produto-img">
+            <span class="selo">Favorito</span>
+            <button type="button" class="favorito" aria-label="Favoritar">♡</button>
+            <img src="https://d1pd9dvp9bv06.cloudfront.net/Custom/Content/Products/27/46/27460_anel-flor-zirconia-branca-crav-acab-rodio-rbl0053w-pr-9727-10650222_z3_639162779418835278.webp" alt="Anel Flor">
+          </div>
+          <h3>Anel Flor</h3>
+          <p class="descricao">Delicadeza para todos os momentos</p>
+          <p class="preco">R$ 189,90</p>
+          <a href="../pagItem/pagItem.html" class="btn-produto">Ver produto →</a>
+        </article>
+
+        <article class="produto-card">
+          <div class="produto-img">
+            <span class="selo">Atemporal</span>
+            <button type="button" class="favorito" aria-label="Favoritar">♡</button>
+            <img src="https://d2d7stu5fcdz3l.cloudfront.net/Custom/Content/Products/11/77/1177961_anel-estrela-de-ouro-branco-121757-joias-vip_l3_639209224953105197.webp" alt="Anel Entrelaço">
+          </div>
+          <h3>Anel Entrelaço</h3>
+          <p class="descricao">Delicadeza para todos os momentos</p>
+          <p class="preco">R$ 249,90</p>
+          <a href="../pagItem/pagItem.html" class="btn-produto">Ver produto →</a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-dream">
+    <div class="footer-container">
+      <div class="footer-col-marca">
+        <div class="footer-logo">
+          <span class="logo-titulo">Dream</span>
+          <span class="logo-subtitulo">J O I A S</span>
+        </div>
+        <p>Joias para celebrar quem você é, em todos os seus momentos.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Nossos valores</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Joias personalizadas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categorias</h4>
+        <ul>
+          <li><a href="#">Top 20</a></li>
+          <li><a href="#">Casamento</a></li>
+          <li><a href="#">Presentes</a></li>
+          <li><a href="#">Brincos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">Pagamento e envio</a></li>
+          <li><a href="#">Trocas e devoluções</a></li>
+          <li><a href="#">Garantia</a></li>
+          <li><a href="#">Meus pedidos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Atendimento</h4>
+        <ul>
+          <li><a href="#">Fale com a Dream</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">(99) 99999-9999</a></li>
+          <li><a href="#">Formulário de contato</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© Dream Joias · Todos os direitos reservados.</p>
+      <div class="footer-pagamentos">
+        <span>PIX</span>
+        <span>·</span>
+        <span>CARTÃO DE CRÉDITO</span>
+        <span>·</span>
+        <span>COMPRA SEGURA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/navegacao.js"></script>
+  <script src="../scripts/menu-scroll.js"></script>
+</body>
+</html>
