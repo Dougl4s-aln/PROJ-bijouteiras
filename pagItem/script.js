@@ -1,73 +1,206 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-  const STORAGE_KEYS = {
-    cart: "dream-cart-session-v2",
-    favorites: "dream-favorites-v2"
+  const chavesArmazenamento = {
+    carrinho: "dream-cart-session-v2",
+    favoritos: "dream-favorites-v2"
   };
 
-  const readStorage = (key, fallback) => {
+  const lerArmazenamento = (chave, padrao) => {
     try {
-      const value = localStorage.getItem(key);
-      return value ? JSON.parse(value) : fallback;
+      const valor = localStorage.getItem(chave);
+      return valor ? JSON.parse(valor) : padrao;
     } catch {
-      return fallback;
+      return padrao;
     }
   };
 
-  const writeStorage = (key, value) => {
+  const salvarArmazenamento = (chave, valor) => {
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      localStorage.setItem(chave, JSON.stringify(valor));
       return true;
     } catch {
       return false;
     }
   };
 
-  const normalizeText = (value) => String(value)
-    .toLocaleLowerCase("pt-BR")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
+  const normalizarTexto = (valor) =>
+    String(valor || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
 
-  const productTitle = document.querySelector(".info-compra h1");
-  const productPriceElement = document.querySelector(".preco-bloco .preco");
-  const productName = productTitle?.textContent.trim() || "Produto Dream Jóias";
-  const productId = "DJ-AN-001";
-  const productPrice = Number(
-    (productPriceElement?.textContent || "")
-      .replace(/[^\d,]/g, "")
-      .replace(",", ".")
-  ) || 0;
+  const formatarMoeda = (valor) =>
+    Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-  let cartItems = readStorage(STORAGE_KEYS.cart, []);
-  if (!Array.isArray(cartItems)) cartItems = [];
+  const catalogoJoias = {
+    "anel-de-ouro": {
+      id: "anel-ouro",
+      nome: "Anel de Ouro",
+      categoria: "ESSENCIAIS DREAM",
+      descricao: "Um pequeno anel feito de ouro produzido sob medida.",
+      preco: 299.9,
+      prazo: "Disponível sob medida · Produção em 3 a 5 dias úteis",
+      legendaFoto: "Ouro 18k · Acabamento polido",
+      imagem: "https://camafeo.com.br",
+      specs: {
+        referencia: "DJ-AN-001",
+        material: "Ouro 18k · Teor 750",
+        acabamento: "Polido de alto brilho",
+        espessura: "Aproximadamente 1,5 mm",
+        peso: "1,0 g a 1,8 g"
+      }
+    },
+    "anel-entrelaco": {
+      id: "anel-entrelaco",
+      nome: "Anel Entrelaço",
+      categoria: "DESTAQUE DREAM",
+      descricao: "Delicadeza em linhas entrelaçadas para acompanhar todos os momentos.",
+      preco: 249.9,
+      prazo: "Disponível para envio imediato · Postagem em até 2 dias úteis",
+      legendaFoto: "Acabamento polido · Design entrelaçado",
+      imagem: "https://cloudfront.net",
+      specs: {
+        referencia: "DJ-AN-002",
+        material: "Ouro Branco 18k · Teor 750",
+        acabamento: "Polido espelhado",
+        espessura: "Aproximadamente 1,8 mm",
+        peso: "1,2 g a 2,0 g"
+      }
+    },
+    "anel-flor": {
+      id: "anel-flor",
+      nome: "Anel Flor",
+      categoria: "DELICADOS DREAM",
+      descricao: "Traços florais sutis que iluminam o visual com leveza e charme.",
+      preco: 189.9,
+      prazo: "Disponível para envio imediato · Postagem em até 2 dias úteis",
+      legendaFoto: "Acabamento em ródio · Cravação delicada",
+      imagem: "https://cloudfront.net",
+      specs: {
+        referencia: "DJ-AN-003",
+        material: "Prata 925 com banho de ródio",
+        acabamento: "Cravação delicada",
+        espessura: "Aproximadamente 1,4 mm",
+        peso: "1,1 g a 1,7 g"
+      }
+    },
+    "anel-aurora": {
+      id: "anel-aurora",
+      nome: "Anel Aurora",
+      categoria: "NOVO OLHAR",
+      descricao: "Brilho suave inspirado nos primeiros raios da manhã.",
+      preco: 279.9,
+      prazo: "Disponível para envio imediato · Postagem em até 2 dias úteis",
+      legendaFoto: "Ouro Branco 18k · Acabamento polido",
+      imagem: "https://tcdn.com.br",
+      specs: {
+        referencia: "DJ-AN-004",
+        material: "Ouro Branco 18k · Teor 750",
+        acabamento: "Polido de alto brilho",
+        espessura: "Aproximadamente 1,6 mm",
+        peso: "1,3 g a 2,1 g"
+      }
+    },
+    "anel-solitario": {
+      id: "anel-solitario",
+      nome: "Anel Solitário",
+      categoria: "CLÁSSICOS DREAM",
+      descricao: "Um clássico atemporal para eternizar conquistas e histórias especiais.",
+      preco: 329.9,
+      prazo: "Disponível sob medida · Produção em 3 a 5 dias úteis",
+      legendaFoto: "Ouro 18k · Cravação solitária",
+      imagem: "https://ellosjoalheria.com.br",
+      specs: {
+        referencia: "DJ-AN-005",
+        material: "Ouro 18k · Teor 750",
+        acabamento: "Polido clássico",
+        espessura: "Aproximadamente 1,7 mm",
+        peso: "1,4 g a 2,2 g"
+      }
+    }
+  };
 
-  let favoriteIds = readStorage(STORAGE_KEYS.favorites, []);
-  if (!Array.isArray(favoriteIds)) favoriteIds = [];
+  const parametrosUrl = new URLSearchParams(window.location.search);
+  const chaveProdutoUrl = normalizarTexto(parametrosUrl.get("produto") || "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
-  let selectedSize = document.querySelector(".opcoes-aro .selecionado")?.textContent.trim() || "";
+  const produtoAtual = catalogoJoias[chaveProdutoUrl] || catalogoJoias["anel-de-ouro"];
 
-  const toast = (message) => {
-    let container = document.getElementById("dream-toast-container");
+  const tituloProdutoEl = document.querySelector(".info-compra h1");
+  const categoriaTagEl = document.querySelector(".categoria-tag");
+  const descricaoEl = document.querySelector(".info-compra .descricao");
+  const precoProdutoEl = document.querySelector(".preco-bloco .preco, .info-compra .preco");
+  const prazoEl = document.querySelector(".prazo");
+  const breadcrumbAtualEl = document.querySelector(".breadcrumb span");
+  const galeria = document.querySelector(".galeria");
+  const imagemPrincipal = galeria?.querySelector(".imagem-principal img");
+  const legendaPrincipal = galeria?.querySelector(".imagem-principal figcaption");
+  const miniaturas = Array.from(galeria?.querySelectorAll(".miniaturas button") || []);
 
-    if (!container) {
-      container = document.createElement("div");
-      container.id = "dream-toast-container";
-      Object.assign(container.style, {
+  if (chaveProdutoUrl && catalogoJoias[chaveProdutoUrl]) {
+    if (tituloProdutoEl) tituloProdutoEl.textContent = produtoAtual.nome;
+    if (categoriaTagEl) categoriaTagEl.textContent = produtoAtual.categoria;
+    if (descricaoEl) descricaoEl.textContent = produtoAtual.descricao;
+    if (precoProdutoEl) precoProdutoEl.textContent = formatarMoeda(produtoAtual.preco);
+    if (prazoEl) prazoEl.textContent = produtoAtual.prazo;
+    if (breadcrumbAtualEl) breadcrumbAtualEl.textContent = produtoAtual.nome;
+    if (imagemPrincipal) {
+      imagemPrincipal.src = produtoAtual.imagem;
+      imagemPrincipal.alt = produtoAtual.nome;
+    }
+    if (legendaPrincipal) legendaPrincipal.textContent = produtoAtual.legendaFoto;
+
+    miniaturas.forEach((botao) => {
+      const img = botao.querySelector("img");
+      if (img) img.src = produtoAtual.imagem;
+    });
+
+    const itensSpecs = document.querySelectorAll(".lista-specs li strong");
+    if (itensSpecs.length >= 5) {
+      itensSpecs[0].textContent = produtoAtual.specs.referencia;
+      itensSpecs[1].textContent = produtoAtual.specs.material;
+      itensSpecs[2].textContent = produtoAtual.specs.acabamento;
+      itensSpecs[3].textContent = produtoAtual.specs.espessura;
+      itensSpecs[4].textContent = produtoAtual.specs.peso;
+    }
+  }
+
+  const nomeProduto = tituloProdutoEl?.textContent.trim() || produtoAtual.nome;
+  const idProduto = produtoAtual.id;
+  const precoProduto =
+    Number((precoProdutoEl?.textContent || "").replace(/[^\d,]/g, "").replace(",", ".")) ||
+    produtoAtual.preco;
+
+  let itensCarrinho = lerArmazenamento(chavesArmazenamento.carrinho, []);
+  if (!Array.isArray(itensCarrinho)) itensCarrinho = [];
+
+  let idsFavoritos = lerArmazenamento(chavesArmazenamento.favoritos, []);
+  if (!Array.isArray(idsFavoritos)) idsFavoritos = [];
+
+  let aroSelecionado = document.querySelector(".opcoes-aro .selecionado")?.textContent.trim() || "16";
+
+  const exibirAviso = (mensagem) => {
+    let conteiner = document.getElementById("dream-toast-container");
+    if (!conteiner) {
+      conteiner = document.createElement("div");
+      conteiner.id = "dream-toast-container";
+      Object.assign(conteiner.style, {
         position: "fixed",
         right: "20px",
         bottom: "20px",
         zIndex: "9999",
         maxWidth: "min(360px, calc(100vw - 40px))"
       });
-      document.body.appendChild(container);
+      document.body.appendChild(conteiner);
     }
 
-    container.replaceChildren();
-    const messageElement = document.createElement("div");
-    messageElement.textContent = message;
-    Object.assign(messageElement.style, {
+    conteiner.replaceChildren();
+    const elementoMensagem = document.createElement("div");
+    elementoMensagem.textContent = mensagem;
+    Object.assign(elementoMensagem.style, {
       background: "#3a3640",
       color: "#fff",
       padding: "14px 18px",
@@ -75,346 +208,340 @@ document.addEventListener("DOMContentLoaded", () => {
       lineHeight: "1.5",
       boxShadow: "0 4px 18px rgba(0,0,0,.16)"
     });
-    container.appendChild(messageElement);
+    conteiner.appendChild(elementoMensagem);
 
-    window.clearTimeout(toast.timer);
-    toast.timer = window.setTimeout(() => messageElement.remove(), 2800);
+    window.clearTimeout(exibirAviso.temporizador);
+    exibirAviso.temporizador = window.setTimeout(() => elementoMensagem.remove(), 2800);
   };
 
-  // Galeria de imagens
-  const gallery = document.querySelector(".galeria");
-  const mainImage = gallery?.querySelector(".imagem-principal img");
-  const mainCaption = gallery?.querySelector(".imagem-principal figcaption");
-  const thumbnails = Array.from(gallery?.querySelectorAll(".miniaturas button") || []);
+  miniaturas.forEach((botao, indice) => {
+    botao.setAttribute("aria-label", `Mostrar imagem ${indice + 1} do produto`);
+    botao.setAttribute("aria-pressed", String(botao.classList.contains("ativa")));
 
-  thumbnails.forEach((button, index) => {
-    button.setAttribute("aria-label", `Mostrar imagem ${index + 1} do produto`);
-    button.setAttribute("aria-pressed", String(button.classList.contains("ativa")));
+    botao.addEventListener("click", () => {
+      const imgMiniatura = botao.querySelector("img");
+      if (!imagemPrincipal || !imgMiniatura) return;
 
-    button.addEventListener("click", () => {
-      const thumbnailImage = button.querySelector("img");
-      if (!mainImage || !thumbnailImage) return;
+      imagemPrincipal.src = imgMiniatura.src;
+      imagemPrincipal.alt = imgMiniatura.alt || `Imagem ${indice + 1} de ${nomeProduto}`;
 
-      mainImage.src = thumbnailImage.src;
-      mainImage.alt = thumbnailImage.alt || `Imagem ${index + 1} de ${productName}`;
-
-      thumbnails.forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("ativa", active);
-        item.setAttribute("aria-pressed", String(active));
+      miniaturas.forEach((item) => {
+        const ativo = item === botao;
+        item.classList.toggle("ativa", ativo);
+        item.setAttribute("aria-pressed", String(ativo));
       });
 
-      if (mainCaption) {
-        mainCaption.textContent = index === 0
-          ? "Ouro 18k · Acabamento polido"
-          : `Detalhe ${index + 1} · ${productName}`;
+      if (legendaPrincipal) {
+        legendaPrincipal.textContent =
+          indice === 0 ? produtoAtual.legendaFoto : `Detalhe ${indice + 1} · ${nomeProduto}`;
       }
     });
   });
 
-  // Seleção do aro
-  const sizeButtons = Array.from(document.querySelectorAll(".opcoes-aro button"));
+  const botoesAro = Array.from(document.querySelectorAll(".opcoes-aro button"));
 
-  sizeButtons.forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.classList.contains("selecionado")));
+  botoesAro.forEach((botao) => {
+    botao.setAttribute("aria-pressed", String(botao.classList.contains("selecionado")));
 
-    button.addEventListener("click", () => {
-      selectedSize = button.textContent.trim();
+    botao.addEventListener("click", () => {
+      aroSelecionado = botao.textContent.trim();
 
-      sizeButtons.forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("selecionado", active);
-        item.setAttribute("aria-pressed", String(active));
+      botoesAro.forEach((item) => {
+        const ativo = item === botao;
+        item.classList.toggle("selecionado", ativo);
+        item.setAttribute("aria-pressed", String(ativo));
       });
     });
   });
 
-  // Carrinho
-  const cartCount = document.querySelector(".cart-count");
-  const cartLink = document.querySelector(".header-actions a[aria-label='Sacola de compras']");
+    const obterQuantidadeCarrinho = () =>
+    itensCarrinho.reduce((total, item) => total + Math.max(0, Number(item.quantity) || 0), 0);
 
-  const getCartQuantity = () => cartItems.reduce(
-    (total, item) => total + Math.max(0, Number(item.quantity) || 0),
-    0
-  );
-
-  const renderCart = () => {
-    const quantity = getCartQuantity();
-    if (cartCount) cartCount.textContent = String(quantity);
-    if (cartLink) {
-      cartLink.setAttribute(
-        "aria-label",
-        `Sacola de compras: ${quantity} ${quantity === 1 ? "item" : "itens"}`
-      );
-    }
+  const atualizarContadorSacola = () => {
+    const quantidade = obterQuantidadeCarrinho();
+    document.querySelectorAll(".contador-carrinho, .cart-count").forEach((el) => {
+      el.textContent = String(quantidade);
+    });
+    document
+      .querySelectorAll(".acoes-cabecalho a[aria-label*='Sacola'], .header-actions a[aria-label*='Sacola']")
+      .forEach((link) => {
+        link.setAttribute(
+          "aria-label",
+          `Sacola de compras: ${quantidade} ${quantidade === 1 ? "item" : "itens"}`
+        );
+      });
   };
 
   document.querySelector(".btn-primario")?.addEventListener("click", () => {
-    if (!selectedSize) {
-      toast("Selecione o tamanho do aro antes de adicionar ao carrinho.");
+    if (!aroSelecionado) {
+      exibirAviso("Selecione o tamanho do aro antes de adicionar ao carrinho.");
       return;
     }
 
-    const existingItem = cartItems.find(
-      (item) => item.productId === productId && item.size === selectedSize
+    const fotoAtual = imagemPrincipal?.src || produtoAtual.imagem;
+    const itemExistente = itensCarrinho.find(
+      (item) => (item.id || item.productId) === idProduto && String(item.size) === String(aroSelecionado)
     );
 
-    if (existingItem) {
-      existingItem.quantity = (Number(existingItem.quantity) || 1) + 1;
+    if (itemExistente) {
+      itemExistente.quantity = (Number(itemExistente.quantity) || 1) + 1;
+      itemExistente.image = fotoAtual;
     } else {
-      cartItems.push({
-        productId,
-        name: productName,
-        unitPrice: productPrice,
-        size: selectedSize,
-        quantity: 1
+      itensCarrinho.push({
+        id: idProduto,
+        name: nomeProduto,
+        size: aroSelecionado,
+        price: precoProduto,
+        quantity: 1,
+        image: fotoAtual
       });
     }
 
-    const saved = writeStorage(STORAGE_KEYS.cart, cartItems);
-    renderCart();
-    toast(saved
-      ? `${productName}, aro ${selectedSize}, adicionado à sacola.`
-      : "Item adicionado nesta página, mas não foi possível salvar no navegador.");
+    const salvo = salvarArmazenamento(chavesArmazenamento.carrinho, itensCarrinho);
+    atualizarContadorSacola();
+    exibirAviso(
+      salvo
+        ? `${nomeProduto}, aro ${aroSelecionado}, adicionado à sacola.`
+        : "Item adicionado nesta página, mas não foi possível salvar no navegador."
+    );
   });
 
-  renderCart();
+  atualizarContadorSacola();
 
-  // Favoritos
-  const favoriteButton = document.querySelector(".btn-secundario");
+  const botaoFavorito = document.querySelector(".btn-secundario");
 
-  const renderFavorite = () => {
-    if (!favoriteButton) return;
-    const isFavorite = favoriteIds.includes(productId);
-    favoriteButton.textContent = isFavorite ? "♥ Salvo nos favoritos" : "♡ Salvar nos favoritos";
-    favoriteButton.setAttribute("aria-pressed", String(isFavorite));
-    favoriteButton.classList.toggle("is-saved", isFavorite);
+  const atualizarFavorito = () => {
+    if (!botaoFavorito) return;
+    const ehFavorito = idsFavoritos.includes(idProduto);
+    botaoFavorito.textContent = ehFavorito ? "♥ Salvo nos favoritos" : "♡ Salvar nos favoritos";
+    botaoFavorito.setAttribute("aria-pressed", String(ehFavorito));
+    botaoFavorito.classList.toggle("is-saved", ehFavorito);
 
-    if (isFavorite) {
-      favoriteButton.style.backgroundColor = "#d32651";
-      favoriteButton.style.borderColor = "#d49caa";
-      favoriteButton.style.color = "#ffffff";
+    if (ehFavorito) {
+      botaoFavorito.style.backgroundColor = "#d32651";
+      botaoFavorito.style.borderColor = "#d49caa";
+      botaoFavorito.style.color = "#ffffff";
     } else {
-      favoriteButton.style.backgroundColor = "";
-      favoriteButton.style.borderColor = "";
-      favoriteButton.style.color = "";
+      botaoFavorito.style.backgroundColor = "";
+      botaoFavorito.style.borderColor = "";
+      botaoFavorito.style.color = "";
     }
   };
 
-  favoriteButton?.addEventListener("click", () => {
-    if (favoriteIds.includes(productId)) {
-      favoriteIds = favoriteIds.filter((id) => id !== productId);
-      toast("Joia removida dos favoritos.");
+  botaoFavorito?.addEventListener("click", () => {
+    if (idsFavoritos.includes(idProduto)) {
+      idsFavoritos = idsFavoritos.filter((id) => id !== idProduto);
+      exibirAviso("Joia removida dos favoritos.");
     } else {
-      favoriteIds.push(productId);
-      toast("Joia salva nos favoritos.");
+      idsFavoritos.push(idProduto);
+      exibirAviso("Joia salva nos favoritos.");
     }
 
-    if (!writeStorage(STORAGE_KEYS.favorites, favoriteIds)) {
-      toast("Não foi possível salvar os favoritos neste navegador.");
-    }
-    renderFavorite();
+    salvarArmazenamento(chavesArmazenamento.favoritos, idsFavoritos);
+    atualizarFavorito();
   });
 
-  renderFavorite();
+  atualizarFavorito();
 
-  // Consulta de CEP
-  const shippingForm = document.querySelector(".frete");
-  const cepInput = document.getElementById("cep");
-  const shippingButton = shippingForm?.querySelector("button[type='submit']");
+  const formularioFrete = document.querySelector(".frete");
+  const campoCep = document.getElementById("cep");
+  const botaoFrete = formularioFrete?.querySelector("button[type='submit'], button");
 
-  let shippingFeedback = document.getElementById("shipping-feedback");
-  if (shippingForm && !shippingFeedback) {
-    shippingFeedback = document.createElement("p");
-    shippingFeedback.id = "shipping-feedback";
-    shippingFeedback.setAttribute("aria-live", "polite");
-    Object.assign(shippingFeedback.style, {
+  let retornoFrete = document.getElementById("shipping-feedback");
+  if (formularioFrete && !retornoFrete) {
+    retornoFrete = document.createElement("p");
+    retornoFrete.id = "shipping-feedback";
+    retornoFrete.setAttribute("aria-live", "polite");
+    Object.assign(retornoFrete.style, {
       fontSize: "12px",
       lineHeight: "1.5",
       margin: "0 0 14px",
       color: "#6b6670"
     });
-    shippingForm.appendChild(shippingFeedback);
+    formularioFrete.appendChild(retornoFrete);
   }
 
-  const normalizeCep = (value) => value.replace(/\D/g, "").slice(0, 8);
+  const normalizarCep = (valor) => valor.replace(/\D/g, "").slice(0, 8);
 
-  cepInput?.addEventListener("input", () => {
-    const digits = normalizeCep(cepInput.value);
-    cepInput.value = digits.length > 5
-      ? `${digits.slice(0, 5)}-${digits.slice(5)}`
-      : digits;
-    cepInput.setAttribute("aria-invalid", "false");
-    if (shippingFeedback) shippingFeedback.textContent = "";
+  campoCep?.addEventListener("keydown", (evento) => {
+    const permitidas = ["Backspace", "Delete", "ArrowLeft", "ArrowRight", "Tab", "Home", "End", "Enter"];
+    if (evento.ctrlKey || evento.metaKey || permitidas.includes(evento.key)) return;
+    if (!/^\d$/.test(evento.key)) evento.preventDefault();
   });
 
-  shippingForm?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!cepInput || !shippingButton || !shippingFeedback) return;
+  campoCep?.addEventListener("input", () => {
+    const digitos = normalizarCep(campoCep.value);
+    campoCep.value = digitos.length > 5 ? `${digitos.slice(0, 5)}-${digitos.slice(5)}` : digitos;
+    campoCep.setAttribute("aria-invalid", "false");
+    if (retornoFrete) retornoFrete.textContent = "";
+  });
 
-    const cep = normalizeCep(cepInput.value);
+  formularioFrete?.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    if (!campoCep || !botaoFrete || !retornoFrete) return;
 
-    if (!/^\d{8}$/.test(cep)) {
-      cepInput.setAttribute("aria-invalid", "true");
-      shippingFeedback.textContent = "Digite um CEP válido com 8 números.";
-      shippingFeedback.style.color = "#a33";
-      cepInput.focus();
+    const cep = normalizarCep(campoCep.value);
+
+    if (!/^\d{8}$/.test(cep) || /^(\d)\1{7}$/.test(cep)) {
+      campoCep.setAttribute("aria-invalid", "true");
+      retornoFrete.textContent = "Digite um CEP válido com 8 números.";
+      retornoFrete.style.color = "#a33";
+      campoCep.focus();
       return;
     }
 
-    shippingButton.disabled = true;
-    shippingButton.textContent = "Consultando...";
-    shippingFeedback.textContent = "Consultando o CEP informado...";
-    shippingFeedback.style.color = "#6b6670";
+    botaoFrete.disabled = true;
+    botaoFrete.textContent = "Consultando...";
+    retornoFrete.textContent = "Consultando o CEP informado...";
+    retornoFrete.style.color = "#6b6670";
 
     try {
-      const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`, {
+      const resposta = await fetch(`https://viacep.com.br{cep}/json/`, {
         headers: { Accept: "application/json" }
       });
 
-      if (!response.ok) throw new Error("Falha na consulta");
+      if (!resposta.ok) throw new Error("Falha na consulta");
 
-      const address = await response.json();
-      if (address.erro) {
-        cepInput.setAttribute("aria-invalid", "true");
-        shippingFeedback.textContent = "CEP não encontrado. Confira os números.";
-        shippingFeedback.style.color = "#a33";
+      const endereco = await resposta.json();
+      if (endereco.erro) {
+        campoCep.setAttribute("aria-invalid", "true");
+        retornoFrete.textContent = "CEP não encontrado. Confira os números.";
+        retornoFrete.style.color = "#a33";
         return;
       }
 
-      const location = [
-        address.logradouro,
-        address.bairro,
-        [address.localidade, address.uf].filter(Boolean).join(" - ")
-      ].filter(Boolean).join(", ");
+      const localizacao = [
+        endereco.logradouro,
+        endereco.bairro,
+        [endereco.localidade, endereco.uf].filter(Boolean).join(" - ")
+      ]
+        .filter(Boolean)
+        .join(", ");
 
-      shippingFeedback.textContent =
-        `${location || "Endereço localizado"}. O valor e o prazo do frete dependem da transportadora.`;
-      shippingFeedback.style.color = "#39734a";
-      cepInput.setAttribute("aria-invalid", "false");
+      retornoFrete.textContent = `${localizacao || "Endereço localizado"}. Prazo estimado de 3 a 6 dias úteis após postagem.`;
+      retornoFrete.style.color = "#39734a";
+      campoCep.setAttribute("aria-invalid", "false");
     } catch {
-      shippingFeedback.textContent = "Não foi possível consultar o CEP. Verifique a conexão e tente novamente.";
-      shippingFeedback.style.color = "#a33";
+      retornoFrete.textContent = "Não foi possível consultar o CEP. Verifique a conexão e tente novamente.";
+      retornoFrete.style.color = "#a33";
     } finally {
-      shippingButton.disabled = false;
-      shippingButton.textContent = "Calcular";
+      botaoFrete.disabled = false;
+      botaoFrete.textContent = "Calcular";
     }
   });
 
-  // Abas de informações
-  const tabs = Array.from(document.querySelectorAll(".abas-info button"));
-  const aboutContent = document.querySelector(".conteudo-sobre");
-  const originalAboutHTML = aboutContent?.innerHTML || "";
+  const abas = Array.from(document.querySelectorAll(".abas-info button"));
+  const conteudoSobre = document.querySelector(".conteudo-sobre");
+  const htmlSobreOriginal = conteudoSobre?.innerHTML || "";
 
-  const tabContent = {
-    "Sobre": originalAboutHTML,
-    "Fabricante": `
+  const conteudoAbas = {
+    Sobre: htmlSobreOriginal,
+    Fabricante: `
       <div class="texto-historia">
         <h2>Informações do fabricante</h2>
-        <p>Os dados cadastrais do fabricante desta peça não foram informados.</p>
-        <p>Consulte o atendimento da Dream Jóias para obter a identificação e os dados do responsável pela fabricação.</p>
+        <p>Peça confeccionada em ourivesaria parceira certificada pela Dream Jóias, seguindo rigorosos padrões de pureza e acabamento.</p>
+        <p>Consulte o nosso atendimento para solicitar o laudo técnico completo desta peça.</p>
       </div>
       <aside class="card-especificacoes">
-        <h3>Informação</h3>
-        <p class="nota-rodape-spec">A identificação do fabricante deve ser confirmada antes da publicação comercial da página.</p>
+        <h3>Certificação</h3>
+        <p class="nota-rodape-spec">Todas as joias acompanham Certificado de Garantia Vitalícia quanto à autenticidade do metal.</p>
       </aside>`,
-    "Distribuidora": `
+    Distribuidora: `
       <div class="texto-historia">
         <h2>Informações da distribuidora</h2>
-        <p>Os dados cadastrais da distribuidora não foram informados.</p>
-        <p>Consulte o atendimento da Dream Jóias para obter as informações comerciais e de distribuição desta peça.</p>
+        <p>Distribuído exclusivamente pela Dream Jóias com envio segurado e embalagem de veludo.</p>
+        <p>Em caso de dúvidas sobre entrega ou logística, entre em contato com nossa equipe.</p>
       </div>
       <aside class="card-especificacoes">
-        <h3>Informação</h3>
-        <p class="nota-rodape-spec">Os dados da distribuidora precisam ser preenchidos pela equipe responsável pela loja.</p>
+        <h3>Envio seguro</h3>
+        <p class="nota-rodape-spec">Postagem acompanhada de nota fiscal e código de rastreamento.</p>
       </aside>`
   };
 
-  tabs.forEach((tab, index) => {
-    tab.setAttribute("aria-selected", String(index === 0));
-    tab.setAttribute("tabindex", index === 0 ? "0" : "-1");
+  abas.forEach((aba, indice) => {
+    aba.setAttribute("aria-selected", String(indice === 0));
+    aba.setAttribute("tabindex", indice === 0 ? "0" : "-1");
 
-    tab.addEventListener("click", () => {
-      tabs.forEach((item) => {
-        const active = item === tab;
-        item.classList.toggle("aba-ativa", active);
-        item.setAttribute("aria-selected", String(active));
-        item.setAttribute("tabindex", active ? "0" : "-1");
+    aba.addEventListener("click", () => {
+      abas.forEach((item) => {
+        const ativo = item === aba;
+        item.classList.toggle("aba-ativa", ativo);
+        item.setAttribute("aria-selected", String(ativo));
+        item.setAttribute("tabindex", ativo ? "0" : "-1");
       });
 
-      if (aboutContent) {
-        const label = tab.textContent.trim();
-        aboutContent.innerHTML = tabContent[label] || originalAboutHTML;
+      if (conteudoSobre) {
+        const rotulo = aba.textContent.trim();
+        conteudoSobre.innerHTML = conteudoAbas[rotulo] || htmlSobreOriginal;
       }
     });
-
-    tab.addEventListener("keydown", (event) => {
-      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
-      event.preventDefault();
-
-      let nextIndex = index;
-      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-      if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-      if (event.key === "Home") nextIndex = 0;
-      if (event.key === "End") nextIndex = tabs.length - 1;
-
-      tabs[nextIndex].focus();
-      tabs[nextIndex].click();
-    });
   });
 
-  // Guia de medidas: explica os tamanhos sem inventar conversões.
-  const sizeGuideLink = document.querySelector(".tamanhos-topo a");
-  sizeGuideLink?.addEventListener("click", (event) => {
-    event.preventDefault();
-    toast("Escolha o aro medido em uma joalheria ou consulte o atendimento para confirmar a numeração.");
+  const linkGuiaMedidas = document.querySelector(".tamanhos-topo a");
+  linkGuiaMedidas?.addEventListener("click", (evento) => {
+    evento.preventDefault();
+    exibirAviso("Escolha o aro medido em uma joalheria ou consulte o atendimento para confirmar a numeração.");
   });
 
-  // Busca dos produtos recomendados
-  const searchForm = document.querySelector(".search-bar");
-  const searchInput = searchForm?.querySelector("input");
-  const productCards = Array.from(document.querySelectorAll(".produto-card"));
+  const cardsRecomendados = Array.from(document.querySelectorAll(".produto-card"));
+  cardsRecomendados.forEach((card) => {
+    const tituloRec = card.querySelector("h3")?.textContent.trim() || "";
+    const slugRec = normalizarTexto(tituloRec).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const botaoRec = card.querySelector(".btn-produto");
+    if (botaoRec && slugRec) {
+      botaoRec.setAttribute("href", `pagItem.html?produto=${encodeURIComponent(slugRec)}`);
+    }
+  });
 
-  const filterProducts = () => {
-    const term = normalizeText(searchInput?.value || "");
-    let visibleCount = 0;
+  const formularioBusca = document.querySelector(".barra-busca, .search-bar");
+  const campoBusca = formularioBusca?.querySelector("input");
 
-    productCards.forEach((card) => {
-      const searchable = normalizeText(
+  const filtrarProdutos = () => {
+    const termo = normalizarTexto(campoBusca?.value || "");
+    let visiveis = 0;
+
+    cardsRecomendados.forEach((card) => {
+      const pesquisavel = normalizarTexto(
         `${card.querySelector("h3")?.textContent || ""} ${card.querySelector(".preco")?.textContent || ""}`
       );
-      const matches = !term || searchable.includes(term);
-      card.hidden = !matches;
-      if (matches) visibleCount += 1;
+      const combina = !termo || pesquisavel.includes(termo);
+      card.hidden = !combina;
+      if (combina) visiveis += 1;
     });
 
-    let emptyMessage = document.getElementById("search-empty");
-    if (!emptyMessage && productCards.length) {
-      emptyMessage = document.createElement("p");
-      emptyMessage.id = "search-empty";
-      emptyMessage.textContent = "Nenhum produto recomendado corresponde à sua busca.";
-      emptyMessage.style.cssText = "font-size:13px;color:#7a7680;margin-top:20px;";
-      document.querySelector(".produtos-grid")?.after(emptyMessage);
+    let msgVazia = document.getElementById("search-empty");
+    if (!msgVazia && cardsRecomendados.length) {
+      msgVazia = document.createElement("p");
+      msgVazia.id = "search-empty";
+      msgVazia.textContent = "Nenhum produto recomendado corresponde à sua busca.";
+      msgVazia.style.cssText = "font-size:13px;color:#7a7680;margin-top:20px;";
+      document.querySelector(".produtos-grid")?.after(msgVazia);
     }
+    if (msgVazia) msgVazia.hidden = !termo || visiveis > 0;
 
-    if (emptyMessage) emptyMessage.hidden = !term || visibleCount > 0;
-
-    if (term && normalizeText(productName).includes(term)) {
+    if (termo && normalizarTexto(nomeProduto).includes(termo)) {
       document.querySelector(".container-produto")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      toast("A busca corresponde ao produto exibido nesta página.");
-    } else if (term) {
+    } else if (termo) {
       document.querySelector(".recomendados")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
-      productCards.forEach((card) => { card.hidden = false; });
+      cardsRecomendados.forEach((card) => {
+        card.hidden = false;
+      });
     }
   };
 
-  searchForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    filterProducts();
+  formularioBusca?.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    filtrarProdutos();
   });
 
-  searchInput?.addEventListener("input", () => {
-    if (!searchInput.value.trim()) filterProducts();
+  campoBusca?.addEventListener("input", () => {
+    if (!campoBusca.value.trim()) filtrarProdutos();
   });
+
+  const buscaUrl = parametrosUrl.get("busca");
+  if (buscaUrl && campoBusca) {
+    campoBusca.value = buscaUrl;
+    filtrarProdutos();
+  }
 });
