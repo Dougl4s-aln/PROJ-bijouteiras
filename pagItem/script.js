@@ -545,3 +545,18 @@ document.addEventListener("DOMContentLoaded", () => {
     filtrarProdutos();
   }
 });
+
+const containerImagem = document.querySelector('.imagem-principal');
+const imagemProduto = document.querySelector('.imagem-principal img');
+
+containerImagem.addEventListener('mousemove', (e) => {
+  const rect = containerImagem.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width) * 100;
+  const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+  imagemProduto.style.transformOrigin = `${x}% ${y}%`;
+});
+
+containerImagem.addEventListener('mouseleave', () => {
+  imagemProduto.style.transformOrigin = 'center center';
+});
