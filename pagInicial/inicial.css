@@ -553,3 +553,21 @@ main img {
     text-align: center;
   }
 }
+
+.produto-card.oculto {
+  display: none;
+}
+
+.produto-img.sem-foto img {
+  display: none;
+}
+
+.produto-img.sem-foto::after {
+  content: attr(data-nome);
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--cinza);
+  text-align: center;
+  padding: 0 16px;
+}
