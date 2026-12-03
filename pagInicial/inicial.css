@@ -265,19 +265,18 @@ main img {
   background-color: var(--branco);
   border: 1px solid var(--borda-card);
   aspect-ratio: 1 / 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
+  width: 100%;
+  overflow: hidden;
   margin-bottom: 14px;
 }
 
 .produto-img img {
-  max-width: 100%;
-  max-height: 100%;
+  position: absolute;
+  inset: 32px;
+  width: calc(100% - 64px);
+  height: calc(100% - 64px);
   object-fit: contain;
 }
-
 .selo {
   position: absolute;
   top: 14px;
