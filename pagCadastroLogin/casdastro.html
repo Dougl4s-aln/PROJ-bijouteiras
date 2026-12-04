@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro | Dream Joias</title>
+  
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8F7F5;
+      color: #4A4443;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      background-color: #5E504E;
+      color: #FFFFFF;
+      text-align: center;
+      font-size: 11px;
+      padding: 8px 16px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Cabeçalho Principal */
+    header {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #EAE6E3;
+    }
+
+    .header-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      color: #4A4443;
+    }
+
+    .logo-title {
+      font-size: 28px;
+      font-weight: 400;
+    }
+
+    .logo-subtitle {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 2px;
+      color: #7D7472;
+    }
+
+    /* Barra de busca */
+    .search-bar {
+      flex: 1;
+      max-width: 640px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
+      border: 1px solid #E2DDD9;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #4A4443;
+      background-color: #FAF9F8;
+      outline: none;
+    }
+
+    .search-bar input::placeholder {
+      color: #9C9391;
+    }
+
+    .search-bar svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      stroke: #8C8280;
+    }
+
+    /* Ações do usuário */
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: #5E504E;
+    }
+
+    .action-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .action-item svg {
+      width: 18px;
+      height: 18px;
+      stroke: #5E504E;
+    }
+
+    .cart-badge {
+      font-size: 11px;
+      color: #7D7472;
+    }
+
+    /* Menu de Navegação */
+    nav {
+      border-top: 1px solid #F2EFEA;
+    }
+
+    .nav-list {
+      max-width: 1200px;
+      margin: 0 auto;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding: 12px 24px;
+      font-size: 13px;
+      color: #5E504E;
+    }
+
+    .nav-list a:hover {
+      color: #2B2423;
+    }
+
+    /* Conteúdo Principal */
+    main {
+      flex: 1;
+      max-width: 620px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #7D7472;
+      margin-bottom: 24px;
+    }
+
+    .back-link:hover {
+      color: #4A4443;
+    }
+
+    /* Card de Cadastro */
+    .register-card {
+      background-color: #FFFFFF;
+      border: 1px solid #ECE8E4;
+      border-radius: 10px;
+      padding: 40px 44px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .card-kicker {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #8C8280;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 400;
+      color: #2B2423;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: #7D7472;
+      margin-bottom: 28px;
+    }
+
+    /* Formulário */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #4A4443;
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="tel"],
+    .form-group input[type="password"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #DFDAD6;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #4A4443;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: #5E504E;
+    }
+
+    .form-group input::placeholder {
+      color: #ACA4A2;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: #6E6462;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .helper-text {
+      font-size: 11px;
+      color: #8C8280;
+      margin-top: -8px;
+      margin-bottom: 18px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      font-size: 12px;
+      color: #5E504E;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #5E504E;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      background-color: #5E504E;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: #4B3F3E;
+    }
+
+    .login-prompt {
+      text-align: center;
+      font-size: 12px;
+      color: #7D7472;
+      margin-top: 18px;
+    }
+
+    .login-prompt a {
+      color: #4A4443;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .required-note {
+      font-size: 11px;
+      color: #9C9391;
+      margin-top: 20px;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #E2D5E7;
+      color: #4A4443;
+      padding-top: 48px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 40px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+      gap: 32px;
+    }
+
+    .footer-brand .logo {
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand p {
+      font-size: 12px;
+      color: #5E5563;
+      max-width: 240px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 600;
+      color: #362E3B;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #5E5563;
+    }
+
+    .footer-col a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(74, 68, 67, 0.12);
+      padding: 18px 24px;
+    }
+
+    .footer-bottom-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #6B6170;
+    }
+
+    .payment-badges {
+      display: flex;
+      gap: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 10px;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .header-main {
+        flex-wrap: wrap;
+      }
+      .search-bar {
+        order: 3;
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      .register-card {
+        padding: 28px 20px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-brand {
+        grid-column: span 2;
+      }
+      .footer-bottom-inner {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de aviso superior -->
+  <div class="top-bar">
+    Pequenos detalhes. Grandes significados.
+  </div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="header-main">
+      <a href="#" class="logo">
+        <span class="logo-title">Dream</span>
+        <span class="logo-subtitle">JOIAS</span>
+      </a>
+
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" placeholder="Encontre sua joia: nome, material ou tamanho">
+      </div>
+
+      <div class="header-actions">
+        <a href="#" class="header-action-item">
+                 <a href="#" class="header-action-item">
+          <span>Entrar</span>
+        </a>
+        <a href="#" class="header-action-item cart-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Barra de Navegação -->
+    <nav class="nav-bar">
+      <ul class="nav-list">
+        <li><a href="#">Novidades</a></li>
+        <li><a href="#">Anéis</a></li>
+        <li><a href="#">Colares</a></li>
+        <li><a href="#">Brincos</a></li>
+        <li><a href="#">Pulseiras</a></li>
+        <li><a href="#">Coleções</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+
+  <main>
+    <a href="#" class="back-link">← Voltar para a loja</a>
+
+    <div class="register-card">
+      <div class="card-kicker">Minha Conta</div>
+      <h1 class="card-title">Criar sua conta</h1>
+      <p class="card-subtitle">Cadastre-se para acompanhar seus pedidos e salvar favoritos.</p>
+
+      <form action="#" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome *</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+          </div>
+          <div class="form-group">
+            <label for="sobrenome">Sobrenome *</label>
+            <input type="text" id="sobrenome" name="sobrenome" placeholder="Seu sobrenome" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telefone">Telefone / WhatsApp *</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
+          </div>
+          <div class="form-group">
+            <label for="cpf">CPF *</label>
+            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha *</label>
+          <div class="input-wrapper">
+            <input type="password" id="senha" name="senha" placeholder="Crie uma senha" required>
+            <button type="button" class="toggle-password">Mostrar</button>
+          </div>
+        </div>
+        <p class="helper-text">Mínimo de 8 caracteres, incluindo letras e números.</p>
+
+        <div class="form-group">
+          <label for="confirmar-senha">Confirmar senha *</label>
+          <div class="input-wrapper">
+            <input type="password" id="confirmar-senha" name="confirmar-senha" placeholder="Repita sua senha" required>
+            <button type="button" class="toggle-password">Mostrar</button>
+          </div>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="termos" name="termos" required>
+          <label for="termos">Li e concordo com os Termos de Uso e Política de Privacidade *</label>
+        </div>
+
+        <button type="submit" class="btn-submit">Criar conta</button>
+
+        <p class="login-prompt">Já possui uma conta? <a href="http://127.0.0.1:5500/pagCadastroLogin/Login.html">Entrar</a></p>
+        <p class="required-note">* Campos obrigatórios</p>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-title">Dream</span>
+          <span class="logo-subtitle">JOIAS</span>
+        </a>
+        <p>Joias delicadas pensadas para eternizar momentos e contar a sua história em cada detalhe.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Sobre a Dream</a></li>
+          <li><a href="#">Nossas Lojas</a></li>
+          <li><a href="#">Trabalhe Conosco</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">Central de Atendimento</a></li>
+          <li><a href="#">Trocas e Devoluções</a></li>
+          <li><a href="#">Guia de Tamanhos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Políticas</h4>
+        <ul>
+          <li><a href="#">Privacidade e Dados</a></li>
+          <li><a href="#">Termos de Uso</a></li>
+          <li><a href="#">Garantia</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li>contato@dreamjoias.com.br</li>
+          <li>WhatsApp: (11) 99999-9999</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>© 2026 Dream Joias. Todos os direitos reservados.</span>
+        <div class="payment-badges">
+          <span>Pix</span>
+          <span>Visa</span>
+          <span>Mastercard</span>
+          <span>Boleto</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+
+ 

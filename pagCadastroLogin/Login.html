@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Dream Joias</title>
+  <!-- Importação de fontes do Google Fonts -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-page: #f4f4f5;
+      --bg-top-bar: #584c52;
+      --bg-footer: #dfd0eb;
+      --btn-primary: #5b4d54;
+      --btn-primary-hover: #463b40;
+      --text-main: #2d292a;
+      --text-muted: #767173;
+      --border-color: #e4e2e4;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* --- TOP BAR --- */
+    .top-bar {
+      background-color: var(--bg-top-bar);
+      color: var(--white);
+      text-align: center;
+      font-size: 11px;
+      padding: 7px 16px;
+      letter-spacing: 0.3px;
+    }
+
+    /* --- HEADER --- */
+    header {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      color: var(--text-main);
+    }
+
+    .logo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-subtitle {
+      font-size: 8px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-top: 2px;
+      color: var(--text-muted);
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 580px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      background-color: #f6f5f7;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 10px 16px 10px 38px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-bar input:focus {
+      border-color: #ccc;
+    }
+
+    .search-bar svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .header-action-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .cart-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background-color: var(--btn-primary);
+      color: var(--white);
+      font-size: 9px;
+      font-weight: 600;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* --- NAVEGAÇÃO --- */
+    .nav-bar {
+      border-top: 1px solid #f0eff1;
+      padding: 12px 24px;
+    }
+
+    .nav-list {
+      max-width: 1200px;
+      margin: 0 auto;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 32px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .nav-list a:hover {
+      color: var(--btn-primary);
+    }
+
+    /* --- CONTEÚDO PRINCIPAL (LOGIN) --- */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 16px 80px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--text-main);
+    }
+
+    .login-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 40px 36px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      border: 1px solid #eceaed;
+    }
+
+    .card-eyebrow {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 400;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input::placeholder {
+      color: #a8a4a6;
+    }
+
+    .form-group input:focus {
+      border-color: var(--btn-primary);
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .toggle-password:hover {
+      color: var(--text-main);
+    }
+
+    .form-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-links a:hover {
+      text-decoration: underline;
+      color: var(--text-main);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--btn-primary);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--btn-primary-hover);
+    }
+
+    .info-box {
+      margin-top: 24px;
+      background-color: #f8f7f9;
+      border: 1px solid #efedf0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: var(--bg-footer);
+      color: #3f3844;
+      padding-top: 48px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 48px;
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .footer-brand .logo {
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .footer-desc {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #5c5363;
+      max-width: 240px;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #2d2633;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #5c5363;
+    }
+
+    .footer-col a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(92, 83, 99, 0.15);
+      padding: 18px 24px;
+    }
+
+    .footer-bottom-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 11px;
+      color: #5c5363;
+    }
+
+    .payment-badges {
+      display: flex;
+      gap: 16px;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    /* --- RESPONSIVIDADE --- */
+    @media (max-width: 768px) {
+      .header-main {
+        flex-wrap: wrap;
+      }
+      .search-bar {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+      }
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 32px 20px;
+      }
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="top-bar">
+    Pequenos detalhes. Grandes significados.
+  </div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="header-main">
+      <a href="#" class="logo">
+        <span class="logo-title">Dream</span>
+        <span class="logo-subtitle">JOIAS</span>
+      </a>
+
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" placeholder="Encontre sua joia: nome, material ou tamanho">
+      </div>
+
+      <div class="header-actions">
+        <a href="#" class="header-action-item">
+               <a href="#" class="header-action-item">
+          <span>Entrar</span>
+        </a>
+        <a href="#" class="header-action-item cart-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Barra de Navegação -->
+    <nav class="nav-bar">
+      <ul class="nav-list">
+        <li><a href="#">Novidades</a></li>
+        <li><a href="#">Anéis</a></li>
+        <li><a href="#">Colares</a></li>
+        <li><a href="#">Brincos</a></li>
+        <li><a href="#">Pulseiras</a></li>
+        <li><a href="#">Coleções</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Conteúdo Principal (Login) -->
+  <main>
+    <div class="login-container">
+      <a href="#" class="back-link">← Voltar para a loja</a>
+
+      <div class="login-card">
+        <div class="card-eyebrow">Área do Cliente</div>
+        <h1 class="card-title">Bem-vindo de volta</h1>
+        <p class="card-subtitle">Acesse sua conta para acompanhar pedidos e favoritos.</p>
+
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <div class="input-wrapper">
+              <input type="email" id="email" placeholder="seuemail@exemplo.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="senha">Senha</label>
+            <div class="input-wrapper">
+              <input type="password" id="senha" placeholder="Digite sua senha" required>
+              <button type="button" class="toggle-password">Mostrar</button>
+            </div>
+          </div>
+
+          <div class="form-links">
+            <a href="#">Esqueci minha senha</a>
+            <a href="http://127.0.0.1:5500/pagCadastroLogin/casdastro.html#">Criar uma conta</a>
+          </div>
+
+          <button type="submit" class="btn-submit">Entrar na conta</button>
+        </form>
+
+        <div class="info-box">
+          Ambiente seguro. Seus dados são protegidos com criptografia.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-title">Dream</span>
+          <span class="logo-subtitle">JOIAS</span>
+        </a>
+        <p class="footer-desc">
+          Joias delicadas feitas para eternizar os momentos mais especiais da sua história.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Nossas lojas</a></li>
+          <li><a href="#">Trabalhe conosco</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">Rastrear pedido</a></li>
+          <li><a href="#">Trocas e devoluções</a></li>
+          <li><a href="#">Guia de tamanhos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Políticas</h4>
+        <ul>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos de uso</a></li>
+          <li><a href="#">Garantia</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Atendimento</h4>
+        <ul>
+          <li>Seg a Sex, 9h às 18h</li>
+          <li>contato@dreamjoias.com.br</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>© 2026 Dream Joias. Todos os direitos reservados.</span>
+        <div class="payment-badges">
+          <span>PIX</span>
+          <span>CARTÃO DE CRÉDITO</span>
+          <span>BOLETO</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+
