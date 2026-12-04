@@ -422,3 +422,50 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+.cabecalho-principal .cabecalho-conteudo > .marca-logo {
+  display: flex;
+  flex: 0 0 140px;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.dream-logo-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.footer-logo .dream-logo-image {
+  width: 165px;
+}
+
+@media (max-width: 768px) {
+  .cabecalho-principal .cabecalho-conteudo > .marca-logo {
+    flex-basis: 148px;
+    width: 148px;
+  }
+}
+
+@media (max-width: 500px) {
+  .cabecalho-principal .cabecalho-conteudo > .marca-logo {
+    flex-basis: 132px;
+    width: 132px;
+  }
+
+  .footer-logo {
+    width: 150px;
+  }
+
+  .footer-logo .dream-logo-image {
+    width: 150px;
+  }
+}

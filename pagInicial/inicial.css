@@ -265,19 +265,18 @@ main img {
   background-color: var(--branco);
   border: 1px solid var(--borda-card);
   aspect-ratio: 1 / 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
+  width: 100%;
+  overflow: hidden;
   margin-bottom: 14px;
 }
 
 .produto-img img {
-  max-width: 100%;
-  max-height: 100%;
+  position: absolute;
+  inset: 32px;
+  width: calc(100% - 64px);
+  height: calc(100% - 64px);
   object-fit: contain;
 }
-
 .selo {
   position: absolute;
   top: 14px;
@@ -570,4 +569,51 @@ main img {
   color: var(--cinza);
   text-align: center;
   padding: 0 16px;
+}
+
+.cabecalho-principal .cabecalho-conteudo > .marca-logo {
+  display: flex;
+  flex: 0 0 140px;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.dream-logo-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.footer-logo .dream-logo-image {
+  width: 165px;
+}
+
+@media (max-width: 768px) {
+  .cabecalho-principal .cabecalho-conteudo > .marca-logo {
+    flex-basis: 148px;
+    width: 148px;
+  }
+}
+
+@media (max-width: 500px) {
+  .cabecalho-principal .cabecalho-conteudo > .marca-logo {
+    flex-basis: 132px;
+    width: 132px;
+  }
+
+  .footer-logo {
+    width: 150px;
+  }
+
+  .footer-logo .dream-logo-image {
+    width: 150px;
+  }
 }
