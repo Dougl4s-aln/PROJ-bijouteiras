@@ -32,8 +32,17 @@ a {
   color: inherit;
 }
 
-ul {
-  list-style: none;
+.menu-navegacao a:hover {
+  color: #6900d3;
+  text-decoration: underline;
+  font-size: 15px;
+  transition: 250ms;
+}
+
+.sobre {
+  color: #6900d3;
+  font-size: 17px;
+  text-decoration: underline;
 }
 
 .container {
