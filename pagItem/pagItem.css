@@ -119,6 +119,13 @@
     font-family: 'Inter', sans-serif;
     font-size: 13px;
   }
+
+  .menu-navegacao a:hover {
+    color: #6900d3;
+    text-decoration: underline;
+    font-size: 15px;
+    transition: 250ms;
+  }
   
   .menu ul {
     display: flex;

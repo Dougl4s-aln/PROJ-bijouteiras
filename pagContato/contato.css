@@ -35,6 +35,19 @@ a {
   color: inherit;
 }
 
+.menu-navegacao a:hover {
+  color: #6900d3;
+  text-decoration: underline;
+  font-size: 15px;
+  transition: 250ms;
+}
+
+.contato {
+  color: #6900d3;
+  font-size: 17px;
+  text-decoration: underline;
+}
+
 ul {
   list-style: none;
 }
