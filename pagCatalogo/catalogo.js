@@ -1,3 +1,12 @@
+if (!window.PRODUTOS) {
+  document.querySelectorAll('.carrossel-trilho, #grade').forEach(function (area) {
+    area.innerHTML = '<p style="padding:24px;color:#a33;font-size:13px">Não foi possível carregar os produtos. ' +
+      'Confira se o arquivo <strong>scripts/produtos.js</strong> existe (mesma pasta do navegacao.js) e abra o F12 > Console.</p>';
+  });
+  throw new Error('scripts/produtos.js não foi carregado (window.PRODUTOS não existe).');
+}
+
+
 const produtos = window.PRODUTOS;
 
 const textos = {
@@ -28,7 +37,7 @@ function marcados(nome) {
 
 function cartao(p) {
   const preco = 'R$ ' + p.preco.toFixed(2).replace('.', ',');
-  const semFoto = p.img ? '' : ' sem-foto';   // sem link de imagem: mostra o nome no lugar
+  const semFoto = p.img ? '' : ' sem-foto';  
   return '<article class="produto-card">' +
     '<div class="produto-img' + semFoto + '" data-nome="' + p.nome + '">' +
       '<span class="selo">' + p.selo + '</span>' +
@@ -38,7 +47,8 @@ function cartao(p) {
     '<h3>' + p.nome + '</h3>' +
     '<p class="descricao">' + p.desc + '</p>' +
     '<p class="preco">' + preco + '</p>' +
-    '<a href="../pagItem/pagItem.html?produto=' + p.slug + '" class="btn-produto">Ver produto →</a>' +
+    '<a href="' + '../pagItem/pagItem.html?produto=' + p.slug + '" class="card-link" aria-label="Ver ' + p.nome + '"></a>' +
+    '<button type="button" class="btn-produto btn-sacola" data-slug="' + p.slug + '">Adicionar à sacola</button>' +
   '</article>';
 }
 
@@ -66,12 +76,14 @@ function mostrar() {
   contagem.textContent = lista.length + (lista.length === 1 ? ' joia' : ' joias');
 }
 
+
 grade.addEventListener('click', function (e) {
   const coracao = e.target.closest('.favorito');
   if (!coracao) return;
   const ativo = coracao.classList.toggle('ativo');
   coracao.textContent = ativo ? '♥' : '♡';
 });
+
 
 const painel = document.getElementById('painelFiltro');
 const fundo = document.getElementById('fundoFiltro');
@@ -97,6 +109,7 @@ document.getElementById('limparFiltro').addEventListener('click', function () {
   document.querySelectorAll('.filtro-painel input').forEach(function (i) { i.checked = false; });
   mostrar();
 });
+
 
 document.querySelectorAll('.filtro-painel input').forEach(function (i) { i.addEventListener('change', mostrar); });
 ordenar.addEventListener('change', mostrar);

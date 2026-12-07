@@ -73,7 +73,7 @@ main img {
   margin-bottom: 16px;
 }
 
-/*BANNER PRINCIPAL*/
+
 .hero {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -145,7 +145,7 @@ main img {
   text-align: center;
 }
 
-/*BENEFÍCIOS*/
+
 .beneficios {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -166,7 +166,7 @@ main img {
   color: var(--cinza);
 }
 
-/*SEÇÕES DE PRODUTOS*/
+
 .secao-produtos {
   padding: 56px 48px 24px;
 }
@@ -195,7 +195,7 @@ main img {
   text-decoration: underline;
 }
 
-/*FILTROS*/
+
 .filtros {
   display: flex;
   justify-content: space-between;
@@ -248,7 +248,7 @@ main img {
   outline: none;
 }
 
-/*CARDS*/
+
 .produtos-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -345,7 +345,7 @@ main img {
   background-color: var(--lilas);
 }
 
-/*BANNER DE PRESENTES*/
+
 .banner-presente {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -392,7 +392,7 @@ main img {
   object-fit: contain;
 }
 
-/*RODAPÉ*/
+
 .footer-dream {
   background-color: #dfd6ed;
   color: #3a3542;
@@ -488,7 +488,7 @@ main img {
   letter-spacing: 0.5px;
 }
 
-/*OQ FAZ SER RESPONSIVO*/
+
 @media (max-width: 900px) {
   body {
     padding-top: 230px;
@@ -616,4 +616,125 @@ main img {
   .footer-logo .dream-logo-image {
     width: 150px;
   }
+}
+
+
+
+.produto-card {
+  position: relative;
+  cursor: pointer;
+  isolation: isolate;  
+}
+
+
+.favorito {
+  z-index: 2;
+}
+
+.produto-card:hover .produto-img {
+  border-color: var(--vinho);
+}
+
+
+
+.carrossel { position: relative; }
+
+.carrossel-palco { position: relative; }
+
+
+.carrossel-trilho {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.carrossel-trilho::-webkit-scrollbar { display: none; }
+
+
+.carrossel-trilho .produto-card {
+  flex: 0 0 calc((100% - 72px) / 4);
+  scroll-snap-align: start;
+}
+
+.carrossel-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: var(--larg-card, 25%);
+  background: rgba(246, 244, 250, 0.72);
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.carrossel.no-fim .carrossel-fade { opacity: 0; }
+
+
+.carrossel-seta {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--larg-card, 200px) / 2 - 20px);
+  right: 8px;  
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--borda);
+  background: var(--branco);
+  color: var(--titulo);
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(45, 41, 51, 0.12);
+  transition: background-color 0.2s, color 0.2s;
+}
+.carrossel-seta[hidden] { display: none; }
+.carrossel-seta:hover { background: var(--lilas); }
+.carrossel-seta-ant { right: auto; left: 8px; }
+
+.carrossel.no-fim .carrossel-seta-prox {
+  background: var(--vinho);
+  border-color: var(--vinho);
+  color: var(--branco);
+}
+
+.carrossel-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+.carrossel-legenda { font-size: 11px; color: var(--cinza); }
+.carrossel-controle { display: flex; align-items: center; gap: 12px; }
+.carrossel-bolinhas { display: flex; gap: 6px; align-items: center; }
+.carrossel-bolinha {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--borda);
+  cursor: pointer;
+  transition: width 0.2s, background-color 0.2s;
+}
+.carrossel-bolinha.ativa { width: 20px; border-radius: 3px; background: var(--vinho); }
+.carrossel-contador { font-size: 11px; color: var(--cinza); }
+
+@media (max-width: 900px) {
+  .carrossel-trilho .produto-card { flex: 0 0 calc((100% - 24px) / 2); }
+}
+
+
+.card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+button.btn-produto {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  font-family: var(--fonte-texto);
+  cursor: pointer;
 }

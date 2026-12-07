@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     contato: `${prefixoRaiz}pagContato/contato.html`
   };
 
+  
   const normalizarTexto = (texto) =>
     String(texto || "")
       .toLowerCase()
