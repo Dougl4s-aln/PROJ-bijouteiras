@@ -117,10 +117,10 @@ a {
 }
 
 .circle-frame img {
-  width: 155px;
-  height: 155px;
-  object-fit: contain;
-  margin-bottom: 18px;
+  width: 200px;
+  height: 200px;
+  object-fit: fill;
+  margin-bottom: 9px;
 }
 
 .circle-caption {
