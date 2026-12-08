@@ -20,6 +20,14 @@ const textos = {
 };
 
 const categoria = new URLSearchParams(window.location.search).get('categoria') || 'todos';
+document.querySelectorAll('.menu-navegacao a').forEach(function (link) {
+  const urlLink = new URL(link.href, window.location.origin);
+  const catLink = urlLink.searchParams.get('categoria');
+  if (catLink === categoria || (categoria === 'todos' && !catLink && link.href.includes('catalogo'))) {
+    link.classList.add('ativo');
+  }
+});
+
 const [titulo, subtitulo] = textos[categoria] || textos.todos;
 document.getElementById('catalogoTitulo').textContent = titulo;
 document.getElementById('catalogoSubtitulo').textContent = subtitulo;

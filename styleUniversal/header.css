@@ -1,3 +1,9 @@
+.menu-navegacao a.ativo {
+  color: #6900d3;
+  font-size: 17px;
+  text-decoration: underline;
+}
+
 .cabecalho-fixo {
   position: fixed;
   top: 0;
@@ -5,6 +11,7 @@
   width: 100%;
   z-index: 1000;
   background-color: #f6f4fa;
+  line-height: 1.2;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -130,6 +137,7 @@
 
 .menu-navegacao ul {
   width: 100%;
+  min-height: 50px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -147,8 +155,17 @@
   transition: opacity 0.2s;
 }
 
+.menu-navegacao a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.25s, font-size 0.25s;
+}
+
 .menu-navegacao a:hover {
-  opacity: 0.7;
+  color: #6900d3;
+  text-decoration: underline;
+  font-size: 15px;
+  opacity: 1;
 }
 
 @media (max-width: 900px) {

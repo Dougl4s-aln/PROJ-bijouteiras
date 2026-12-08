@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     window.setTimeout(() => {
-      const primeiroNome = campoNome.value.trim().split(" ");
+      const primeiroNome = campoNome.value.trim().split(" ")[0];
       if (retornoFormulario) {
         retornoFormulario.classList.add("success");
         retornoFormulario.textContent = `Obrigada pelo contato, ${primeiroNome}. Recebemos sua mensagem e responderemos em breve no e-mail ${campoEmail.value.trim()}.`;

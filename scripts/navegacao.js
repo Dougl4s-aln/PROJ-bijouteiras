@@ -253,4 +253,26 @@ document.addEventListener("DOMContentLoaded", () => {
   } catch (erro) {
     console.warn("Não foi possível atualizar o carrinho:", erro);
   }
+
+  const parametrosPagina = new URLSearchParams(window.location.search);
+  const categoriaAtual = parametrosPagina.get("categoria") || "todos";
+
+  document.querySelectorAll(".menu-navegacao a").forEach((link) => {
+    const href = link.getAttribute("href") || "";
+    if (!href || href === "#") return;
+
+    const urlLink = new URL(href, window.location.href);
+    const mesmaPagina = urlLink.pathname === window.location.pathname;
+
+    if (mesmaPagina) {
+      if (urlLink.pathname.endsWith("catalogo.html")) {
+        const categoriaLink = urlLink.searchParams.get("categoria") || "todos";
+        if (categoriaLink === categoriaAtual) {
+          link.classList.add("ativo");
+        }
+      } else {
+        link.classList.add("ativo");
+      }
+    }
+  });
 });

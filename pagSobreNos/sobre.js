@@ -18,16 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
   sincronizarSacola();
   window.addEventListener("storage", sincronizarSacola);
 
-  const formularioBusca = document.querySelector(".barra-busca, .search-bar");
-  const campoBusca = formularioBusca?.querySelector("input");
-
-  formularioBusca?.addEventListener("submit", (evento) => {
-    evento.preventDefault();
-    const termo = (campoBusca?.value || "").trim();
-    if (!termo) return;
-    window.location.href = `../pagItem/pagItem.html?busca=${encodeURIComponent(termo)}`;
-  });
-
   const gradePilares = document.querySelector(".pillars-grid");
   const itensPilares = Array.from(document.querySelectorAll(".pillar-item"));
 
